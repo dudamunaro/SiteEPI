@@ -21,7 +21,7 @@ O frontend pode ser hospedado na Vercel e continuar sendo editado no VS Code.
 Conecte o repositório GitHub à Vercel para que cada atualização enviada à branch
 de produção gere uma nova publicação. Configure o projeto da Vercel com:
 
-- **Root Directory:** `web`
+- **Root Directory:** `./` (o repositório contém diretamente o app Vite)
 - **Framework Preset:** Vite
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
