@@ -41,6 +41,29 @@ O arquivo [`vercel.json`](./vercel.json) envia rotas do React Router, como
 `/confirmar-entrega/:token`, para o app sem interferir nos arquivos estáticos.
 Isso permite abrir links diretamente ou atualizar a página nessas rotas.
 
+### Login com nome de usuário
+
+O Supabase continua guardando o e-mail da conta, mas o login diário pode usar
+um nome de usuário único. Para habilitar esse fluxo no projeto Supabase:
+
+1. Aplique
+   [`20261207120000_username_login.sql`](./supabase/migrations/20261207120000_username_login.sql)
+   no SQL Editor.
+2. Publique a Edge Function com `supabase functions deploy login-com-usuario`.
+   A configuração em `supabase/config.jsonc` desativa a verificação JWT somente
+   para essa função, pois ela inicia uma sessão sem que o usuário já esteja
+   autenticado.
+3. Cada pessoa escolhe seu nome pelo link **Primeiro acesso ou esqueceu o nome
+   de usuário?**, validando primeiro o e-mail e a senha atuais. Depois, entra
+   pelo nome de usuário e pela mesma senha. O nome deve ter de 3 a 32
+   caracteres: letras sem acento, números, ponto, hífen ou sublinhado.
+
+O mapeamento do nome para o e-mail ocorre somente na Edge Function; a função
+SQL que consulta o e-mail só pode ser executada com a chave `service_role`.
+Essa chave permanece nos secrets internos do Supabase e nunca deve ser usada
+no frontend. Se o site passar a usar outro domínio, adicione a origem permitida
+em `supabase/functions/login-com-usuario/index.ts` e publique a função de novo.
+
 Antes de liberar o endereço público, configure o domínio de produção em
 **Authentication → URL Configuration** no Supabase (Site URL e Redirect URLs).
 O banco, as políticas RLS, as migrations e as Edge Functions continuam no
