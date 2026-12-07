@@ -1,0 +1,305 @@
+
+.config-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.config-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 38px 55px;
+}
+
+.config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.config-header h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.config-header p {
+  margin: 7px 0 0;
+  color: #8b93a1;
+  font-size: 12px;
+}
+
+.config-header-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.config-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1100px;
+}
+
+.config-card {
+  overflow: hidden;
+  border: 1px solid #e9edf1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .035);
+}
+
+.config-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.config-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+.config-card-header h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.config-card-header p {
+  margin: 4px 0 0;
+  color: #9ca3af;
+  font-size: 10px;
+}
+
+.config-card-body {
+  padding: 22px;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.config-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.config-campo label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.config-campo label span {
+  color: #dc2626;
+}
+
+.config-campo input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #374151;
+  font-family: inherit;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.config-campo input:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .08);
+}
+
+.config-campo input::placeholder {
+  color: #b0b7c2;
+}
+
+.config-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.config-logo-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 135px;
+  height: 105px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #94a3b8;
+}
+
+.config-logo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.config-logo-info strong {
+  color: #374151;
+  font-size: 12px;
+}
+
+.config-logo-info p {
+  margin: 7px 0 13px;
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+.config-logo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.config-upload,
+.config-remover-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.config-upload {
+  border: none;
+  background: #16a34a;
+  color: white;
+}
+
+.config-upload:hover {
+  background: #15803d;
+}
+
+.config-remover-logo {
+  border: 1px solid #fecaca;
+  background: #fff;
+  color: #dc2626;
+}
+
+.config-remover-logo:hover {
+  background: #fef2f2;
+}
+
+.config-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 8px 0;
+}
+
+.config-salvo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.config-alterado {
+  margin-right: auto;
+  color: #b45309;
+  font-size: 11px;
+}
+
+.config-salvar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: #16a34a;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.config-salvar:hover {
+  background: #15803d;
+}
+
+@media (max-width: 800px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .config-header-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .config-content {
+    padding: 24px 16px;
+  }
+
+  .config-card-body {
+    padding: 17px;
+  }
+
+  .config-logo-area {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .config-rodape {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .config-salvar {
+    width: 100%;
+  }
+}

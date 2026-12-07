@@ -1,0 +1,340 @@
+.novo-epi-content {
+  flex: 1;
+  min-width: 0;
+
+  padding: 34px 38px 55px;
+
+  background: #f5f7fa;
+}
+
+
+/* CABEÇALHO */
+
+.novo-epi-header {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  margin-bottom: 28px;
+}
+
+.novo-epi-voltar {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid #e1e5ea;
+  border-radius: 10px;
+
+  background: white;
+  color: #4b5563;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.novo-epi-voltar:hover {
+  color: #16a34a;
+  border-color: #16a34a;
+}
+
+.novo-epi-header h1 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.novo-epi-header p {
+  margin: 5px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+
+/* CARD */
+
+.novo-epi-card {
+  margin-bottom: 20px;
+
+  overflow: hidden;
+
+  background: white;
+
+  border: 1px solid #edf0f3;
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.novo-epi-card-header {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 21px 25px;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.novo-epi-card-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+.novo-epi-card-icon.azul {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.novo-epi-card-icon.roxo {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.novo-epi-card-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 16px;
+}
+
+.novo-epi-card-header p {
+  margin: 4px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+
+/* FORMULÁRIO */
+
+.novo-epi-form {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 21px 25px;
+
+  padding: 26px 30px 30px;
+}
+
+.epi-form-group {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.epi-coluna-inteira {
+  grid-column: 1 / -1;
+}
+
+.epi-form-group label {
+  color: #1f2937;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.epi-form-group input,
+.epi-form-group select,
+.epi-form-group textarea {
+  width: 100%;
+
+  padding: 12px 13px;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: white;
+  color: #374151;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  transition: 0.2s;
+}
+
+.epi-form-group input,
+.epi-form-group select {
+  height: 43px;
+}
+
+.epi-form-group textarea {
+  min-height: 100px;
+
+  resize: vertical;
+}
+
+.epi-form-group input::placeholder,
+.epi-form-group textarea::placeholder {
+  color: #b0b7c3;
+}
+
+.epi-form-group input:focus,
+.epi-form-group select:focus,
+.epi-form-group textarea:focus {
+  border-color: #22c55e;
+
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.08);
+}
+
+.epi-form-group small {
+  color: #9ca3af;
+
+  font-size: 9px;
+}
+
+
+/* CAMPO COM "DIAS" */
+
+.campo-com-sufixo {
+  position: relative;
+}
+
+.campo-com-sufixo input {
+  padding-right: 55px;
+}
+
+.campo-com-sufixo span {
+  position: absolute;
+
+  top: 50%;
+  right: 14px;
+
+  transform: translateY(-50%);
+
+  color: #9ca3af;
+
+  font-size: 11px;
+
+  pointer-events: none;
+}
+
+
+/* BOTÕES */
+
+.novo-epi-acoes {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  padding-top: 4px;
+}
+
+.cancelar-epi,
+.salvar-epi {
+  min-height: 43px;
+
+  padding: 0 18px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.cancelar-epi {
+  border: 1px solid #dfe3e8;
+
+  background: white;
+  color: #4b5563;
+}
+
+.cancelar-epi:hover {
+  background: #f9fafb;
+}
+
+.salvar-epi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border: none;
+
+  background: #16a34a;
+  color: white;
+}
+
+.salvar-epi:hover {
+  background: #15803d;
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+  .novo-epi-content {
+    padding: 25px 20px 40px;
+  }
+
+  .novo-epi-form {
+    grid-template-columns: 1fr;
+  }
+
+  .epi-coluna-inteira {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .novo-epi-header {
+    align-items: flex-start;
+  }
+
+  .novo-epi-header h1 {
+    font-size: 25px;
+  }
+
+  .novo-epi-form {
+    padding: 22px 18px;
+  }
+
+  .novo-epi-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .cancelar-epi,
+  .salvar-epi {
+    width: 100%;
+  }
+}

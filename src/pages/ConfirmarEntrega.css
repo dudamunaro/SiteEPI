@@ -1,0 +1,242 @@
+.confirmar-entrega-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 16px;
+  background: #f3f6f9;
+  color: #172033;
+}
+
+.confirmar-entrega-card {
+  width: min(100%, 680px);
+  padding: 30px;
+  border: 1px solid #e4e9ef;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, .07);
+}
+
+.confirmar-entrega-marca {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #16803c;
+  font-weight: 750;
+}
+
+.confirmar-entrega-titulo {
+  margin: 28px 0 20px;
+}
+
+.confirmar-entrega-titulo > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.confirmar-entrega-titulo h1,
+.confirmacao-concluida h1 {
+  margin: 12px 0 6px;
+  color: #111827;
+  font-size: clamp(24px, 5vw, 32px);
+}
+
+.confirmar-entrega-titulo p,
+.confirmacao-concluida p {
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.destinatario-resumo {
+  display: grid;
+  gap: 5px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.destinatario-resumo strong {
+  color: #1f2937;
+  font-size: 16px;
+}
+
+.itens-confirmacao {
+  margin: 24px 0 14px;
+}
+
+.itens-confirmacao h2,
+.assinatura-cabecalho h2 {
+  margin: 0 0 10px;
+  color: #1f2937;
+  font-size: 16px;
+}
+
+.item-confirmacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.item-confirmacao > div {
+  display: grid;
+  gap: 4px;
+}
+
+.item-confirmacao strong,
+.item-confirmacao b {
+  color: #273449;
+  font-size: 14px;
+}
+
+.item-confirmacao span,
+.observacao-confirmacao {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.observacao-confirmacao {
+  margin: 15px 0;
+  line-height: 1.5;
+}
+
+.termo-destinatario {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 24px 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.termo-destinatario input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  accent-color: #16a34a;
+}
+
+.assinatura-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.assinatura-cabecalho h2 {
+  margin-bottom: 4px;
+}
+
+.assinatura-cabecalho p,
+.aviso-assinatura {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.limpar-assinatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #dbe1e8;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  font-size: 12px;
+}
+
+.assinatura-canvas {
+  display: block;
+  width: 100%;
+  height: 190px;
+  border: 1px dashed #aeb9c7;
+  border-radius: 10px;
+  background: #fcfdff;
+  touch-action: none;
+}
+
+.confirmar-entrega-botao {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #16a34a;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.confirmar-entrega-botao:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.confirmar-entrega-botao:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.aviso-assinatura {
+  display: block;
+  margin-top: 10px;
+}
+
+.erro-confirmacao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.confirmacao-concluida {
+  padding: 40px 0 15px;
+  text-align: center;
+}
+
+.confirmacao-concluida > svg {
+  color: #16a34a;
+}
+
+.confirmar-entrega-rodape {
+  max-width: 680px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .confirmar-entrega-card {
+    padding: 22px 18px;
+    border-radius: 14px;
+  }
+
+  .assinatura-canvas {
+    height: 160px;
+  }
+}

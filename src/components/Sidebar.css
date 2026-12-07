@@ -1,0 +1,241 @@
+.sidebar {
+  width: 270px;
+  min-width: 270px;
+height: 100vh;
+overflow-y: auto;
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px 18px;
+
+  background: #111827;
+  color: #ffffff;
+
+  border-right: 1px solid #1f2937;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 4px 8px 25px;
+  margin-bottom: 18px;
+
+  border-bottom: 1px solid #263244;
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #16a34a;
+  border-radius: 12px;
+
+  color: white;
+}
+
+.sidebar-logo h2 {
+  margin: 0;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  color: #ffffff;
+}
+
+.sidebar-logo span {
+  display: block;
+  margin-top: 3px;
+
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu-label {
+  padding: 0 12px;
+  margin-bottom: 10px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+
+  color: #64748b;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 10px 14px;
+
+  border-radius: 9px;
+
+  color: #cbd5e1;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.menu-item:hover {
+  background: #1f2937;
+  color: #ffffff;
+
+  transform: translateX(2px);
+}
+
+.menu-item.ativo {
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* =========================
+   PARTE INFERIOR
+========================= */
+
+.sidebar-bottom {
+  margin-top: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid #263244;
+}
+
+.logout {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 12px 14px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: #f87171;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.logout:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+
+.logout:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.logout-error {
+  margin: 0 14px;
+  color: #fca5a5;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    width: 82px;
+    min-width: 82px;
+
+    padding: 22px 12px;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+    padding: 0 0 22px;
+  }
+
+  .sidebar-logo > div:last-child,
+  .menu-label,
+  .menu-item span,
+  .logout span {
+    display: none;
+  }
+
+  .sidebar-nav {
+    align-items: center;
+  }
+
+  .menu-item,
+  .logout {
+    justify-content: center;
+
+    padding: 13px;
+
+    gap: 0;
+  }
+
+  .menu-item:hover {
+    transform: none;
+  }
+}
+
+/* Esconde a barra de rolagem da sidebar,
+   mas continua permitindo rolar normalmente */
+
+.sidebar {
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,958 @@
+/* =========================================================
+   FUNCIONÁRIO DETALHES
+========================================================= */
+
+.detalhes-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+
+  padding: 32px 38px 55px;
+
+  background: #f5f7fa;
+}
+
+
+/* =========================================================
+   BOTÃO VOLTAR
+========================================================= */
+
+.detalhes-voltar {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 24px;
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+  color: #6b7280;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.detalhes-voltar:hover {
+  color: #16a34a;
+}
+
+
+/* =========================================================
+   PERFIL DO FUNCIONÁRIO
+========================================================= */
+
+.funcionario-perfil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 22px;
+}
+
+.funcionario-perfil-info {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.funcionario-avatar-grande {
+  width: 66px;
+  height: 66px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+  color: #15803d;
+
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.funcionario-perfil-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.funcionario-nome-status {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.funcionario-nome-status h1 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 27px;
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+.funcionario-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.funcionario-status.ativo {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.funcionario-perfil-texto p {
+  margin: 6px 0 3px;
+
+  color: #4b5563;
+
+  font-size: 12px;
+}
+
+.funcionario-perfil-texto > span {
+  color: #9ca3af;
+
+  font-size: 10px;
+}
+
+.editar-funcionario {
+  min-height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 15px;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #374151;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.editar-funcionario:hover {
+  border-color: #16a34a;
+
+  color: #15803d;
+
+  background: #f0fdf4;
+}
+
+
+/* =========================================================
+   CARD DE DADOS
+========================================================= */
+
+.detalhes-card {
+  margin-bottom: 20px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #edf0f3;
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.detalhes-card-header {
+  padding: 19px 23px;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.detalhes-card-header > div:first-child {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.detalhes-card-header > div:first-child > div:last-child {
+  display: block;
+}
+
+.detalhes-card-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+.detalhes-card-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.detalhes-card-header p {
+  margin: 4px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   GRID DE DADOS DO FUNCIONÁRIO
+========================================================= */
+
+.dados-funcionario-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  column-gap: 35px;
+  row-gap: 25px;
+
+  padding: 26px 28px 30px;
+}
+
+.dado-funcionario {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.dado-funcionario > svg {
+  margin-top: 2px;
+
+  flex-shrink: 0;
+
+  color: #9ca3af;
+}
+
+.dado-funcionario > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.dado-funcionario span {
+  color: #9ca3af;
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.dado-funcionario strong {
+  overflow-wrap: anywhere;
+
+  color: #374151;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   BIOMETRIA FACIAL
+========================================================= */
+
+.biometria-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 12px;
+  padding: 19px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #edf0f3;
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.biometria-principal {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+}
+
+.biometria-icone {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+}
+
+.biometria-icone.pendente {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.biometria-icone.cadastrada {
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+.biometria-info {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.biometria-info h3 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.biometria-info p {
+  margin: 4px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 9px;
+}
+
+.biometria-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.biometria-status.cadastrada {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.biometria-status.pendente {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.biometria-botao {
+  min-height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 6px;
+
+  padding: 0 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #16a34a;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.biometria-botao:hover {
+  background: #15803d;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   AVISO DE BIOMETRIA
+========================================================= */
+
+.biometria-aviso {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+  padding: 12px 15px;
+
+  border: 1px solid #fed7aa;
+  border-radius: 9px;
+
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.biometria-aviso > svg {
+  margin-top: 1px;
+
+  flex-shrink: 0;
+}
+
+.biometria-aviso strong {
+  color: #9a3412;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.biometria-aviso p {
+  margin: 3px 0 0;
+
+  max-width: 750px;
+
+  color: #9a3412;
+
+  font-size: 9px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   CARD DE REGISTROS / ABAS
+========================================================= */
+
+.funcionario-registros {
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #edf0f3;
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================================
+   ABAS
+========================================================= */
+
+.funcionario-tabs {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  padding: 0 20px;
+
+  border-bottom: 1px solid #edf0f3;
+
+  background: #ffffff;
+}
+
+.funcionario-tab {
+  position: relative;
+
+  min-height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 14px;
+
+  border: none;
+
+  background: transparent;
+  color: #9ca3af;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.funcionario-tab:hover {
+  color: #4b5563;
+}
+
+.funcionario-tab.ativo {
+  color: #16a34a;
+}
+
+.funcionario-tab.ativo::after {
+  content: "";
+
+  position: absolute;
+
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+
+  height: 2px;
+
+  border-radius: 2px 2px 0 0;
+
+  background: #16a34a;
+}
+
+.funcionario-tab > span {
+  min-width: 19px;
+  height: 19px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 5px;
+
+  border-radius: 10px;
+
+  background: #f3f4f6;
+  color: #6b7280;
+
+  font-size: 8px;
+}
+
+.funcionario-tab.ativo > span {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+
+/* =========================================================
+   CONTEÚDO DAS ABAS
+========================================================= */
+
+.funcionario-tab-conteudo {
+  background: #ffffff;
+}
+
+.funcionario-tab-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 21px 24px 17px;
+}
+
+.funcionario-tab-titulo h3 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.funcionario-tab-titulo p {
+  margin: 4px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   TABELA
+========================================================= */
+
+.funcionario-tabela-container {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.funcionario-epis-table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.funcionario-epis-table thead {
+  background: #f9fafb;
+}
+
+.funcionario-epis-table th {
+  padding: 12px 24px;
+
+  border-top: 1px solid #edf0f3;
+  border-bottom: 1px solid #edf0f3;
+
+  color: #9ca3af;
+
+  text-align: left;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.45px;
+}
+
+.funcionario-epis-table td {
+  padding: 14px 24px;
+
+  border-bottom: 1px solid #f0f1f3;
+
+  color: #4b5563;
+
+  font-size: 10px;
+}
+
+.funcionario-epis-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.funcionario-epis-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.funcionario-epis-table td > strong {
+  color: #1f2937;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   EPI NA TABELA
+========================================================= */
+
+.epi-funcionario-nome {
+  min-width: 180px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.epi-funcionario-icon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+.epi-funcionario-nome strong {
+  color: #1f2937;
+
+  font-size: 10px;
+}
+
+.epi-posse-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  background: #ecfdf5;
+  color: #15803d;
+
+  font-size: 8px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   HISTÓRICO
+========================================================= */
+
+.historico-funcionario-lista {
+  padding: 0 24px 22px;
+}
+
+.historico-funcionario-item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.historico-funcionario-item:last-child {
+  border-bottom: none;
+}
+
+.historico-funcionario-icon {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.historico-funcionario-texto {
+  min-width: 0;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.historico-funcionario-texto strong {
+  color: #1f2937;
+
+  font-size: 10px;
+}
+
+.historico-funcionario-texto span {
+  margin-top: 3px;
+
+  color: #9ca3af;
+
+  font-size: 9px;
+}
+
+.historico-funcionario-item time {
+  flex-shrink: 0;
+
+  color: #9ca3af;
+
+  font-size: 9px;
+}
+
+.funcionario-detalhes-erro,
+.funcionario-detalhes-vazio {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0;
+  padding: 14px 18px;
+  border-radius: 9px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.funcionario-detalhes-erro {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1050px) {
+  .dados-funcionario-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .biometria-info {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 7px;
+  }
+}
+
+
+@media (max-width: 800px) {
+  .detalhes-content {
+    padding: 25px 20px 40px;
+  }
+
+  .funcionario-perfil {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .editar-funcionario {
+    width: 100%;
+  }
+
+  .biometria-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .biometria-botao {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .dados-funcionario-grid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .funcionario-perfil-info {
+    align-items: flex-start;
+  }
+
+  .funcionario-nome-status {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 6px;
+  }
+
+  .funcionario-nome-status h1 {
+    font-size: 23px;
+  }
+
+  .funcionario-tabs {
+    overflow-x: auto;
+
+    padding: 0 10px;
+  }
+
+  .funcionario-tab {
+    flex-shrink: 0;
+  }
+}
+
+
+@media (max-width: 500px) {
+  .detalhes-content {
+    padding: 20px 15px 35px;
+  }
+
+  .funcionario-avatar-grande {
+    width: 55px;
+    height: 55px;
+
+    font-size: 16px;
+  }
+
+  .funcionario-perfil-texto p {
+    font-size: 10px;
+  }
+
+  .dados-funcionario-grid {
+    padding: 22px 20px;
+  }
+
+  .biometria-principal {
+    align-items: flex-start;
+  }
+
+  .biometria-info {
+    align-items: flex-start;
+  }
+
+  .funcionario-tab-titulo {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .historico-funcionario-item {
+    align-items: flex-start;
+  }
+
+  .historico-funcionario-item time {
+    margin-left: auto;
+  }
+}
