@@ -17,6 +17,32 @@ function iniciais(nome = "") {
   return nome.split(/\s+/).slice(0, 2).map((parte) => parte[0]).join("").toUpperCase() || "?";
 }
 
+async function obterNomeUsuario() {
+  const {
+    data: { user },
+    error: erroUsuario,
+  } = await supabase.auth.getUser();
+
+  if (erroUsuario) {
+    throw new Error(`Não foi possível validar a conta: ${erroUsuario.message}`);
+  }
+  if (!user) {
+    throw new Error("Não há uma conta autenticada.");
+  }
+
+  const { data: perfil, error: erroPerfil } = await supabase
+    .from("perfis")
+    .select("nome_usuario")
+    .eq("id", user.id)
+    .single();
+
+  if (erroPerfil) {
+    throw new Error(`Não foi possível carregar o nome de usuário: ${erroPerfil.message}`);
+  }
+
+  return perfil.nome_usuario || "";
+}
+
 export default function Dashboard() {
   const navigate = useNavigate();
   const [funcionarios, setFuncionarios] = useState(null);
@@ -24,7 +50,7 @@ export default function Dashboard() {
   const [epis, setEpis] = useState(null);
   const [inspecoes, setInspecoes] = useState(null);
   const [treinamentos, setTreinamentos] = useState(null);
-  const [email, setEmail] = useState("");
+  const [nomeUsuario, setNomeUsuario] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
@@ -37,7 +63,7 @@ export default function Dashboard() {
       listarEpis(),
       listarInspecoes(),
       listarTreinamentos(),
-      supabase.auth.getUser(),
+      obterNomeUsuario(),
     ])
       .then((resultados) => {
         if (!ativo) return;
@@ -57,14 +83,11 @@ export default function Dashboard() {
         aplicarResultado(resultados[3], setInspecoes, "Inspeções");
         aplicarResultado(resultados[4], setTreinamentos, "Treinamentos");
 
-        const resultadoUsuario = resultados[5];
-        if (resultadoUsuario.status === "fulfilled" && !resultadoUsuario.value.error) {
-          setEmail(resultadoUsuario.value.data.user?.email || "");
+        const resultadoNomeUsuario = resultados[5];
+        if (resultadoNomeUsuario.status === "fulfilled") {
+          setNomeUsuario(resultadoNomeUsuario.value);
         } else {
-          const erroUsuario = resultadoUsuario.status === "rejected"
-            ? resultadoUsuario.reason?.message || String(resultadoUsuario.reason)
-            : resultadoUsuario.value.error.message;
-          falhas.push(`Conta: ${erroUsuario}`);
+          falhas.push(`Conta: ${resultadoNomeUsuario.reason?.message || String(resultadoNomeUsuario.reason)}`);
         }
         if (falhas.length) setErro(falhas.join(" · "));
       })
@@ -90,10 +113,10 @@ export default function Dashboard() {
             <p>Resumo dos registros da sua empresa no Supabase</p>
           </div>
           <div className="dashboard-user">
-            <div className="user-avatar">{iniciais(email)}</div>
+            <div className="user-avatar">{iniciais(nomeUsuario || "U")}</div>
             <div className="user-info">
-              <strong>{email || "Conta não identificada"}</strong>
-              <span>{email ? "Usuário autenticado" : "Sessão não identificada"}</span>
+              <strong>{nomeUsuario || "Usuário"}</strong>
+              <span>{nomeUsuario ? "Usuário autenticado" : "Nome de usuário não configurado"}</span>
             </div>
           </div>
         </header>
